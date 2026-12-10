@@ -53,5 +53,5 @@ npm run dist:win    # Windows 上で実行。インストーラーは src-tauri/
 npm run dist:mac    # macOS 上で実行（universal）。src-tauri/target/universal-apple-darwin/release/bundle/dmg/
 ```
 
-GitHub の Actions タブ →「Build C2X desktop apps」→ Run workflow でもビルドでき、
-成果物 `C2X-windows` / `C2X-macos` に配布ファイルが入ります。
+PR のたびに GitHub Actions が自動でビルドします（Actions の実行結果の Artifacts から取得）。
+タグ `v*` を push すると GitHub Releases に公開されます。詳しくはリポジトリ直下の README を参照してください。
