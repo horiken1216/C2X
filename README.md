@@ -17,7 +17,18 @@ CSV / TSV を Excel (.xlsx) に変換するツール。変換はすべて端末�
 詳しくは各フォルダの README を参照してください。変換仕様を変えるときは `csv-to-xlsx/` だけを編集します
 （デスクトップ版はビルド時にそこからコピーされます）。
 
-## ビルド
+## ビルドとリリース
 
-GitHub の Actions タブ →「Build C2X desktop apps」→ Run workflow で、Windows (インストーラー / ポータブル) と
-macOS (dmg) の配布ファイルを作れます。
+GitHub Actions（`.github/workflows/build-desktop.yml`）が、Windows (インストーラー / ポータブル) と macOS (dmg) をビルドします。
+
+| きっかけ | 動作 |
+|---|---|
+| PR を出す・更新する | ビルドが通るか確認する（ドキュメントだけの変更では動かない）。配布ファイルは実行結果の Artifacts から 14 日間ダウンロードできる |
+| Actions タブ → Run workflow | 手動でビルドする |
+| タグ `v*` を push | ビルドして、GitHub Releases に配布ファイルを公開する |
+
+リリースの手順:
+
+1. `c2x-desktop/src-tauri/tauri.conf.json` の `version`（あわせて `Cargo.toml`、`package.json`、`csv-to-xlsx/manifest.json`）を上げて、PR でマージする
+2. `git tag v1.2.3 && git push origin v1.2.3`（タグはアプリのバージョンと一致させる。違うとビルドが止まる）
+3. Releases に「C2X v1.2.3」が作られる
