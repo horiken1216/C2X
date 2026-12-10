@@ -32,14 +32,19 @@ GitHub Actions（`.github/workflows/build-desktop.yml`）が、Windows (イン�
 | きっかけ | 動作 |
 |---|---|
 | PR を出す・更新する | ビルドが通るか確認する（ドキュメントだけの変更では動かない）。配布ファイルは実行結果の Artifacts から 14 日間ダウンロードできる |
-| Actions タブ → Run workflow | 手動でビルドする |
+| Actions タブ → Run workflow | 手動でビルドする。「リリースするバージョン」に `v1.2.3` を入れると、タグも作って Releases に公開する（`main` から実行） |
 | タグ `v*` を push | ビルドして、GitHub Releases に配布ファイルを公開する |
 
 リリースの手順:
 
 1. `c2x-desktop/src-tauri/tauri.conf.json` の `version`（あわせて `Cargo.toml`、`package.json`、`csv-to-xlsx/manifest.json`）を上げて、PR でマージする
-2. `git tag v1.2.3 && git push origin v1.2.3`（タグはアプリのバージョンと一致させる。違うとビルドが止まる）
+2. 次のどちらかで公開する
+   - **ブラウザから**: Actions タブ →「Build C2X desktop apps」→ Run workflow（ブランチは `main`）→ 「リリースするバージョン」に `v1.2.3` を入力
+   - **手元から**: `git tag v1.2.3 && git push origin v1.2.3`
 3. Releases に「C2X v1.2.3」が作られる
+
+バージョンは `v1.2.3` の形式で、`tauri.conf.json` の `version` と一致している必要があります（違うとビルドの最初で止まります）。
+既にあるタグは、手動実行では使えません。タグはあるのにリリースだけ失敗したときは、そのタグの実行結果（Actions タブ）を「Re-run failed jobs」で再実行してください。
 
 ## ライセンス
 
