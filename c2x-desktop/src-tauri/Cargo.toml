@@ -1,0 +1,28 @@
+[package]
+name = "c2x"
+version = "1.0.0"
+description = "C2X: CSV / TSV を Excel (.xlsx) に変換する"
+edition = "2021"
+
+[lib]
+name = "c2x_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+# 自動テスト専用（リリースには含めない）: 画面のネイティブ操作なしにファイルを許可する
+e2e = []
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+percent-encoding = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

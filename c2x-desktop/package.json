@@ -1,0 +1,15 @@
+{
+  "name": "c2x-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C2X: CSV / TSV を Excel (.xlsx) に変換するデスクトップアプリ (Tauri)",
+  "scripts": {
+    "sync": "node scripts/sync.js",
+    "start": "npm run sync && tauri dev",
+    "dist:win": "npm run sync && tauri build --bundles nsis",
+    "dist:mac": "npm run sync && tauri build --target universal-apple-darwin --bundles dmg"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}

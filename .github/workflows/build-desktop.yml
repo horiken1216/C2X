@@ -1,0 +1,57 @@
+name: Build C2X desktop apps
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+            script: dist:win
+          - os: macos-latest
+            name: macos
+            script: dist:mac
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: c2x-desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: c2x-desktop/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          # macOS は Intel / Apple Silicon 両対応の universal バイナリを作る
+          targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: c2x-desktop/src-tauri
+      - run: npm ci
+      - run: npm run sync # app/ は git 管理外。Tauri のコンパイルに必要
+      - run: cargo test --manifest-path src-tauri/Cargo.toml
+      - run: npm run ${{ matrix.script }}
+
+      - name: Collect Windows artifacts
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item src-tauri/target/release/c2x.exe out/C2X-Portable.exe
+          Copy-Item src-tauri/target/release/bundle/nsis/*.exe out/
+      - name: Collect macOS artifacts
+        if: matrix.name == 'macos'
+        run: |
+          mkdir -p out
+          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C2X-${{ matrix.name }}
+          path: c2x-desktop/out/*

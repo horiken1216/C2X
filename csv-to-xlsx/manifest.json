@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "C2X",
+  "version": "1.0.0",
+  "description": "CSV / TSV ファイルを Excel (.xlsx) に変換します。変換はすべてブラウザ内で完結します。",
+  "permissions": ["downloads"],
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "C2X: CSV/TSV → XLSX",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" }
+}
