@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; background: #f6f7f9; color: #222; margin: 0; }
+main { max-width: 640px; margin: 40px auto; padding: 0 16px; }
+h1 { font-size: 1.4rem; }
+.note { color: #666; font-size: .9rem; }
+.drop { display: block; border: 2px dashed #9aa5b1; border-radius: 8px; padding: 48px 16px;
+        text-align: center; background: #fff; cursor: pointer; }
+.drop.over { border-color: #1a7f37; background: #eef8f0; }
+fieldset { margin-top: 20px; border: 1px solid #ccd; border-radius: 8px; background: #fff; }
+fieldset label { display: block; margin: 8px 0; }
+select { margin-left: 8px; }
+#log { list-style: none; padding: 0; }
+#log li { background: #fff; border-radius: 6px; padding: 8px 12px; margin: 6px 0; }
+#log li.error { color: #b42318; }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>C2X - CSV/TSV → XLSX 変換</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="converter.css">
+</head>
+<body>
+<main>
+  <h1>C2X <small>CSV / TSV → XLSX 変換</small></h1>
+  <p class="note">ファイルはこの端末内だけで処理され、外部には送信されません。</p>
+
+  <label id="drop" class="drop">
+    <input id="file" type="file" accept=".csv,.tsv,.txt,.tab,text/csv,text/tab-separated-values" multiple hidden>
+    <span>ここにファイルをドロップ、またはクリックして選択（複数可）</span>
+  </label>
+
+  <fieldset>
+    <legend>オプション</legend>
+    <label>文字コード
+      <select id="encoding">
+        <option value="auto">自動判定 (UTF-8 / Shift_JIS)</option>
+        <option value="utf-8">UTF-8</option>
+        <option value="shift_jis">Shift_JIS</option>
+      </select>
+    </label>
+    <label>区切り文字
+      <select id="delimiter">
+        <option value="auto">自動判定（拡張子から）</option>
+        <option value=",">カンマ (CSV)</option>
+        <option value="&#9;">タブ (TSV)</option>
+      </select>
+    </label>
+    <label><input id="numbers" type="checkbox" checked> 数値を数値セルにする（先頭ゼロ付きは文字列のまま）</label>
+  </fieldset>
+
+  <ul id="log"></ul>
+</main>
+<script src="core.js"></script>
+<script src="converter.js"></script>
+</body>
+</html>
