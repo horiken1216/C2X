@@ -103,6 +103,9 @@ function looksNumeric(s) {
 const XML_BAD_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g; // XML 1.0 で使えない文字
 function xmlEscape(s) {
   return s.replace(XML_BAD_CHARS, "")
+    // "_x0041_" のような並びは、表計算ソフトが文字コード指定 ("A") として解釈してしまう。
+    // 先頭の "_" を "_x005F_" (= "_" の指定) にして、文字列として保つ
+    .replace(/_(?=x[0-9A-Fa-f]{4}_)/g, "_x005F_")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }

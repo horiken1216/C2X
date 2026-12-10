@@ -35,7 +35,11 @@ jobs:
           workspaces: c2x-desktop/src-tauri
       - run: npm ci
       - run: npm run sync # app/ は git 管理外。Tauri のコンパイルに必要
-      - run: cargo test --manifest-path src-tauri/Cargo.toml
+      # Windows ではテスト用の実行ファイルに Common Controls v6 のマニフェストが付かず、
+      # 起動時にクラッシュする恐れがある（Tauri 自身のテストにも回避策がある）ため、macOS だけで実行する
+      - name: cargo test
+        if: matrix.name == 'macos'
+        run: cargo test --manifest-path src-tauri/Cargo.toml
       - run: npm run ${{ matrix.script }}
 
       - name: Collect Windows artifacts

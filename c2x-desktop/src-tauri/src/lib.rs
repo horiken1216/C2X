@@ -97,14 +97,15 @@ async fn pick_files(app: tauri::AppHandle, allowed: State<'_, Allowed>) -> Resul
     Ok(path_strings(&paths))
 }
 
-#[tauri::command]
+// (async): 同期のコマンドはメインスレッドで動き、大きいファイルの読み書き中に画面が固まるため
+#[tauri::command(async)]
 fn read_file(path: String, allowed: State<'_, Allowed>) -> Result<Response, String> {
     allowed.check(Path::new(&path))?;
     fs::read(&path).map(Response::new).map_err(|e| format!("読み込めませんでした: {e}"))
 }
 
 /// 本文: xlsx のバイト列。ヘッダ x-source: 元ファイルのパス, x-name: 出力ファイル名 (どちらも URL エンコード)。
-#[tauri::command]
+#[tauri::command(async)]
 fn save_file(request: Request<'_>, allowed: State<'_, Allowed>) -> Result<String, String> {
     let InvokeBody::Raw(bytes) = request.body() else {
         return Err("データが不正です".to_string());
