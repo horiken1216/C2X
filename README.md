@@ -32,3 +32,7 @@ GitHub Actions（`.github/workflows/build-desktop.yml`）が、Windows (イン�
 1. `c2x-desktop/src-tauri/tauri.conf.json` の `version`（あわせて `Cargo.toml`、`package.json`、`csv-to-xlsx/manifest.json`）を上げて、PR でマージする
 2. `git tag v1.2.3 && git push origin v1.2.3`（タグはアプリのバージョンと一致させる。違うとビルドが止まる）
 3. Releases に「C2X v1.2.3」が作られる
+
+## ライセンス
+
+[MIT License](LICENSE)
