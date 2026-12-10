@@ -36,7 +36,7 @@ GitHub Actions（`.github/workflows/build-desktop.yml`）が、Windows (イン�
 3. Releases に「C2X v1.2.3」が作られる
 
 バージョンは `v1.2.3` の形式で、`tauri.conf.json` の `version` と一致している必要があります（違うとビルドの最初で止まります）。
-既にあるタグは使えません。
+既にあるタグは、手動実行では使えません。タグはあるのにリリースだけ失敗したときは、そのタグの実行結果（Actions タブ）を「Re-run failed jobs」で再実行してください。
 
 ## ライセンス
 
