@@ -1,6 +1,6 @@
 [package]
 name = "c2x"
-version = "1.0.0"
+version = "0.1.0"
 description = "C2X: CSV / TSV を Excel (.xlsx) に変換する"
 edition = "2021"
 
